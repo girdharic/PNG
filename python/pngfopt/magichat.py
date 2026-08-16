@@ -36,7 +36,8 @@ class MagicHat:
         else:
             self.rng_seed = seed
         print(f"RNG seed: {self.rng_seed}")
-        self.gen = np.random.Generator(np.random.MT19937(np.uint32(self.rng_seed)))
+        seed_value = self.rng_seed & 0xFFFFFFFF
+        self.gen = np.random.Generator(np.random.MT19937(seed_value))
         self.total_entries = num_entries
         self.num_left = num_entries
         self.entry_idx = list(range(num_entries))
