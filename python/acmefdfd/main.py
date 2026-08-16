@@ -301,10 +301,8 @@ def main(argv: list[str] | None = None) -> int:
     spC = sparse.coo_matrix((np.asarray(C_data, dtype=np.complex128), (C_rows, C_cols)), shape=(schur_size, myFDFD.Amat.shape[0])).tocsc()
     spD = sparse.csc_matrix((schur_size, schur_size), dtype=np.complex128)
 
-    for i in range(myFDFD.pec[0].size):
-        myFDFD.pec[0][i] = 0
-    for i in range(myFDFD.pec[1].size):
-        myFDFD.pec[1][i] = 0
+    myFDFD.pec[0].fill(0)
+    myFDFD.pec[1].fill(0)
 
     h1 = horizontal_concat(myFDFD.Amat, spB)
     h2 = horizontal_concat(spC, spD)

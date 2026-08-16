@@ -29,7 +29,7 @@ from .fdfd import I1, eta0
 class SimpsonIntegrator:
     def get_integration_matrix_1d(self, x1: float, x2: float, n_points: int) -> np.ndarray:
         if (n_points & 1) == 0:
-            raise ValueError("Number of intervals must be odd for Simpson's rule")
+            raise ValueError("Number of points must be odd for Simpson's rule")
         integ = np.zeros(n_points, dtype=np.float64)
         integ[0] = 1.0
         integ[-1] = 1.0
@@ -41,7 +41,7 @@ class SimpsonIntegrator:
         self, x1: float, x2: float, y1: float, y2: float, n_points_x: int, n_points_y: int
     ) -> np.ndarray:
         if ((n_points_x & 1) == 0) or ((n_points_y & 1) == 0):
-            raise ValueError("Number of intervals must be odd for Simpson's rule")
+            raise ValueError("Number of points must be odd for Simpson's rule")
         out = np.zeros(n_points_x * n_points_y, dtype=np.float64)
         index = 0
         for j in range(n_points_y):
@@ -262,7 +262,7 @@ class NFtoFF:
                         data += [eta0 * cos_th * sin_phi * xn * w, -eta0 * (-sin_th) * xn * w, -cos_phi * xn * w]
                         rows += [index * 2 + 1, index * 2 + 1, index * 2 + 1]
                         cols += [base_Hz_xN + index2, base_Ez_xN + index2, base_Ey_xN + index2]
-                        data += [-eta0 * cos_phi * xn * w, -cos_th * sin_phi * xn * w, (+-sin_th) * xn * w]
+                        data += [-eta0 * cos_phi * xn * w, -cos_th * sin_phi * xn * w, sin_th * xn * w]
 
                         rows += [index * 2 + 0, index * 2 + 0, index * 2 + 0]
                         cols += [base_Hz_xP + index2, base_Hy_xP + index2, base_Ez_xP + index2]
