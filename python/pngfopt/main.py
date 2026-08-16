@@ -55,6 +55,10 @@ def render_tile_map(tile_map: list[int], tilemap_xsz: int, tilemap_ysz: int) -> 
     return "\n".join(lines)
 
 
+def db20(value: float) -> float:
+    return 20.0 * math.log10(max(value, 1e-300))
+
+
 def compute_metrics(
     optimizer: PNGFOptimizer,
     k0: float,
@@ -166,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     for ii in range(NUM_FREQ):
         s11, new_d[ii], tmp_f[ii] = compute_metrics(mypngf[ii], float(k0[ii]), dx, dy, dz, mypngf[ii].Eobj)
         mag_s11[ii] = abs(s11)
-        print(f"{ii}: S11: {20.0 * math.log10(mag_s11[ii])} ({-(mypngf[ii].Eobj[0] + mypngf[ii].Vinc) * dx * 0.5 / (2.0 * dy * dz)}), D: {new_d[ii]}")
+        print(f"{ii}: S11: {db20(mag_s11[ii])} ({-(mypngf[ii].Eobj[0] + mypngf[ii].Vinc) * dx * 0.5 / (2.0 * dy * dz)}), D: {new_d[ii]}")
         perf[2 + ii * 3 + 0] = float(np.real(s11))
         perf[2 + ii * 3 + 1] = float(np.imag(s11))
         perf[2 + ii * 3 + 2] = float(new_d[ii])
@@ -238,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
         if f_value < f_best:
             print(
                 f"{flip_count}: "
-                + ",".join(str(20.0 * math.log10(value)) for value in mag_s11)
+                + ",".join(str(db20(value)) for value in mag_s11)
                 + " : "
                 + ",".join(str(value) for value in new_d)
                 + ","

@@ -79,6 +79,7 @@ class PNGFOptimizer:
         self.dy = dy
         self.dz = dz
         self.num_eobj = num_eobj
+        self.max_flips = max_flips
         self.map_xsz = num_tiles_x
         self.map_ysz = num_tiles_y
         self.map_sz = self.map_xsz * self.map_ysz
@@ -112,7 +113,7 @@ class PNGFOptimizer:
         self.Vinc = 0.0 + 0.0j
         self.LN1inc = 0.0 + 0.0j
         self.LN2inc = 0.0 + 0.0j
-        self.last_flipped = np.zeros(10, dtype=np.int32)
+        self.last_flipped = np.zeros(self.max_flips, dtype=np.int32)
         self.num_flipped_tiles = 0
         self.num_yee_flipped = 0
         self._load_matrix(filename)
@@ -168,6 +169,10 @@ class PNGFOptimizer:
         self.yee_grid[:] = self.yee_grid + self.diff_P
 
     def compute_updated_Eobj(self, tile_idx: list[int] | np.ndarray, num_tiles_to_flip: int) -> complex:
+        if num_tiles_to_flip > self.max_flips:
+            raise ValueError(
+                f"num_tiles_to_flip={num_tiles_to_flip} exceeds configured max_flips={self.max_flips}"
+            )
         self.num_flipped_tiles = num_tiles_to_flip
         for i in range(self.num_flipped_tiles):
             index = int(tile_idx[i])
